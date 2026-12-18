@@ -359,7 +359,7 @@ class URL(NamedTuple):
             if name in kw:
                 self._assert_none_str(kw[name], name)
         if "port" in kw:
-            self._assert_port(kw["port"])
+            kw["port"] = self._assert_port(kw["port"])
         if "query" in kw:
             kw["query"] = self._str_dict(kw["query"])
 
